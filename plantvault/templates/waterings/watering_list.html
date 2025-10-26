@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Waterings (My Plants)</h2>
+<p><a class="button" href="{% url 'watering_create' %}">+ New Watering</a></p>
+<ul>
+  {% for w in waterings %}
+    <li>{{ w.date }} — {{ w.plant.name }} — {{ w.notes }}
+      <a href="{% url 'watering_update' w.id %}">edit</a>
+      <a href="{% url 'watering_delete' w.id %}">delete</a>
+    </li>
+  {% empty %}
+    <li>No waterings yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

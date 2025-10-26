@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Delete this watering?</h2>
+<form method="post">{% csrf_token %}
+  <button type="submit">Confirm Delete</button>
+  <a href="{{ object.plant.get_absolute_url }}">Cancel</a>
+</form>
+{% endblock %}

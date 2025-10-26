@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>PlantVault</h1>
+  <p>Track your plants, waterings, and tags.</p>
+  {% if user.is_authenticated %}
+    <p><a class="button" href="{% url 'plant_list' %}">Go to My Plants</a></p>
+  {% else %}
+    <p><a class="button" href="{% url 'login' %}">Login</a> or <a class="button" href="{% url 'signup' %}">Sign up</a></p>
+  {% endif %}
+{% endblock %}

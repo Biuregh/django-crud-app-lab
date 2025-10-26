@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Plants</h2>
+<p><a class="button" href="{% url 'plant_create' %}">+ New Plant</a></p>
+<ul>
+  {% for p in plants %}
+    <li><a href="{% url 'plant_detail' p.id %}">{{ p.name }}</a> — {{ p.species }}</li>
+  {% empty %}
+    <li>No plants yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
